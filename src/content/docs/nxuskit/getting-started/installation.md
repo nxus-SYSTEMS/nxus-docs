@@ -10,9 +10,9 @@ to call LLM providers from Rust, Go, Python, or the C ABI.
 
 This guide targets SDK **2.0.0**. Run CE from the downloadable SDK bundle or
 build CE from the public source. No SDK license token is required for CE.
-The same bundle runs Pro Solver with a valid v2 Pro entitlement. New Pro
-purchases remain paused. This GitHub release contains platform bundles and a
-CE source archive.
+The same bundle runs Pro Solver with a valid v2 Pro entitlement. See
+[Pricing](https://nxus.systems/pricing) for the $29 one-time Pro Developer offer.
+This GitHub release contains platform bundles and a CE source archive.
 
 For CE source builds, install Rust/Cargo compatible with the selected source
 lock, a C/C++ toolchain and CMake. The current SDK requires Rust 1.94 or newer;
