@@ -26,8 +26,10 @@ is not a substitute for the selected native bundle.
 
 ## Commercial terms and runtime validity
 
-New Pro purchases remain paused. Existing licenses retain their agreed
-terms. Check [Pricing](https://nxus.systems/pricing) for current offers.
+[Pricing](https://nxus.systems/pricing) lists the $29 one-time Pro Developer offer.
+One named developer can activate generally released Pro v2.x builds on up to
+three machines. See the [v2.0.0 install guide](/sdk/v2-0-0/) for purchase,
+refund, and activation details. Existing licenses retain their agreed terms.
 
 Runtime validity and maintenance/support are separate. Strict deployment-v2
 tokens carry `sdk_release_line`; line 2 covers the v2 major line. Developer-token

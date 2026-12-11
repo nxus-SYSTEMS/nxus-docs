@@ -6,7 +6,8 @@ description: Install nxusKit v2.0.0, run a local first call in Community Edition
 Use nxusKit SDK v2.0.0 to call model providers, apply CLIPS rules and run
 Bayesian inference from Rust, Go, Python, the C ABI or the CLI. Start with a
 local Community Edition first call. Run Pro Solver from the same SDK bundle
-with a valid v2 Pro entitlement. New Pro purchases remain paused.
+with a valid v2 Pro entitlement. See
+[Pricing](https://nxus.systems/pricing) for the $29 one-time Pro Developer offer.
 
 The v1.1 workflow contract gives downstream tools typed definitions and
 structured results. Try v1.1 LLM pipeline steps locally with the deterministic

@@ -36,7 +36,7 @@ Select the archive for your platform:
 | Windows x86_64 | `nxuskit-sdk-2.0.0-pro-windows-x86_64.zip` | `fbb3509a77598b34478d9291f048f5d129f316a5ff36a15418e917e1e67014de` |
 
 The `pro` archives run Community Edition (CE) without an SDK license.
-Pro Solver requires a valid v2 Pro entitlement. New Pro purchases remain paused.
+Pro Solver requires a valid v2 Pro entitlement.
 The v2.0.0 bundle for macOS requires Apple Silicon. On an Intel Mac, keep
 your existing working setup or use a supported v2.0.0 platform.
 
@@ -44,8 +44,16 @@ These checksums identify the selected binary bundles, not GitHub's generated
 source archives. The public source release and the binary producer have
 separate lineage; a source update does not change these archive bytes.
 
-Use these online instructions for availability, pricing and license setup.
-Some guides bundled at build time describe older offers and issuance steps.
+[Buy nxusKit Pro Developer v2](https://nxus.systems/pricing) for **$29 once**.
+Checkout shows applicable tax. One named developer can activate generally released
+Pro v2.x builds on up to three machines. Request a full refund from
+[My Products](https://nxus.systems/my/products) within 14 days of payment.
+No reason is required. If you keep the license, run `nxuskit-cli license sync`
+after the refund window ends to continue on the same purchase. For help,
+email [contact@nxus.systems](mailto:contact@nxus.systems).
+
+Follow this online guide for current license setup. Some bundled guides
+describe older offers and issuance steps.
 New assisted deployment-token issuance and replacement remain deferred,
 with no announced date. Already-issued compatible tokens can still be
 validated offline.
