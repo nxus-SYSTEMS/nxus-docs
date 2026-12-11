@@ -3,9 +3,8 @@ title: "Upgrade Path"
 description: "Migrate from nxusKit v1.0.5 to v2.0.0 and troubleshoot Pro license activation."
 ---
 
-The initial supported Pro launch capability is Solver. This guide distinguishes
-local runtime diagnostics from purchase, activation and recovery service
-behavior. It does not promise that an untested portal journey has succeeded.
+Pro Solver is the supported Pro capability in v2.0.0. Use this guide to migrate
+your installation and verify local activation before switching projects to v2.
 
 ## Migrate from v1.0.5 to v2.0.0
 
@@ -29,10 +28,12 @@ Intel Mac, keep your existing working setup or use a supported v2.0.0 platform.
   absent or unfamiliar provider reason can still end a stream. Handle errors
   separately from successful completion.
 - **License.** Start with the credential-free [local first call](/nxuskit/getting-started/first-call/).
-  Pro Solver requires a valid v2 Pro entitlement. New Pro purchases remain
-  paused. Review your existing entitlement before activating v2. After
-  activation, `license status --json` reports local status. Confirm the token
-  is valid and run the Solver check for the operation you need.
+  Pro Solver requires a valid v2 Pro entitlement. The Pro Developer license
+  is available for a one-time $29 USD purchase on [Pricing](https://nxus.systems/pricing).
+  Legacy Pro offers remain paused. If you already have a v2 Pro entitlement,
+  follow the [License Activation Guide](/nxuskit/concepts/licensing/). After
+  activation, run `license status --json`, confirm the token is valid and
+  run the Solver check for the operation you need.
 
 Keep v1.0.5 selected until the v2.0.0 install and the operations your project
 uses pass. If you need to return to v1.0.5, select its original toolkit and
@@ -83,8 +84,8 @@ major line. Developer-token expiry/machine claims and historical-v1 deployment
 ceilings are separate from Annual/Perpetual maintenance/support terms. Offline verification
 still enforces signature, expiry, subject and authorization. It does not prove
 immediate online revocation or that a future renewal has issued a replacement.
-New assisted deployment-token issuance and replacement are
-deferred until after the v2.0.0 GA release, with no announced date.
+New assisted deployment-token issuance and replacement remain deferred, with
+no announced date.
 Already-issued tokens remain subject to the same offline validation checks. See
 [Tier Comparison](/nxuskit/concepts/tier-system/) for the initial offer and support scope.
 

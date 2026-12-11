@@ -12,7 +12,7 @@ This repository publishes public Codex Plugin packages from [nxus.SYSTEMS](https
 
 **Current public release:** `v0.9.4-20260522`
 
-**SDK compatibility note:** nxusKit SDK docs and packages are now `v1.0.1` GA/latest. The currently published nxusKit Celerat Codex Plugin remains `v0.9.4`-based until the refreshed plugin package has a verified install path.
+This plugin release predates SDK v2.0.0. See the [Celerat installation guide](/codex-plugins/install/) for the pinned release and its SDK compatibility status.
 
 nxusKit is a multi-language SDK for LLM providers, CLIPS rule engines, Z3 constraint solvers, Bayesian networks, ZEN decision tables, and JSON-first CLI automation. Celerat packages the product knowledge Codex needs to pick the right nxusKit pattern, explain Community vs. Pro boundaries before implementation, discover canonical examples through a bundled local MCP server, and verify changes using the target project's own build or smoke commands.
 

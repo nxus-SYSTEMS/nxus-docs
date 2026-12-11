@@ -21,19 +21,18 @@ the lead developers; and Frank Lopez, who developed the first version. Since
 leaving NASA in 1996, Gary Riley has maintained CLIPS as public domain
 software.
 
-## Quick Start
+## First Run with SDK v2.0.0
 
-```bash
-# 1. Install the SDK (see https://docs.nxus.systems/nxuskit/getting-started/installation/)
-# 2. Set up this project
-source ~/.nxuskit/sdk/current/scripts/setup-sdk.sh   # Go, env vars, library paths
-./scripts/setup-sdk-symlink.sh                        # Rust Cargo paths override
+1. Follow [Installation](/nxuskit/getting-started/installation/) to download and
+   verify the v2.0.0 SDK bundle for your platform. Extract it to a directory you
+   own and set `NXUSKIT_SDK_DIR` to that directory's absolute path.
+2. Follow [First Call](/nxuskit/getting-started/first-call/) to run the local
+   `loopback` example with the CLI from that bundle. It requires no provider
+   credentials or license activation.
 
-# 3. Run an example
-cargo run --manifest-path examples/patterns/basic-chat/rust/Cargo.toml    # Rust
-go run -tags nxuskit ./examples/patterns/basic-chat/go                    # Go
-python examples/patterns/basic-chat/python/main.py                        # Python
-```
+The installation guide also shows how to use the matching Rust, Go and Python
+bindings from your selected bundle. For a showcase example below, check its
+documented SDK version, edition and provider requirements before running it.
 
 ## Examples
 
@@ -173,9 +172,12 @@ python examples/patterns/basic-chat/python/main.py                        # Pyth
 | Badge | Meaning |
 |-------|---------|
 | **Community** | Runs with the free OSS SDK |
-| **Pro** | Requires a Pro license ([activation guide](https://github.com/nxus-SYSTEMS/nxusKit)) |
+| **Pro** | Requires a compatible Pro SDK and entitlement for the feature used ([activation guide](/nxuskit/concepts/licensing/)) |
 
-Edition labels describe the minimum runnable edition for the default path. A Community example can still list optional Pro enhancements; those stages are disabled by default and require a Pro entitlement only when you run them.
+Edition labels describe what each example needs for its default path. They
+do not indicate current commercial availability of individual features. The
+supported v2.0.0 Pro capability is Solver. A Community example can list
+optional Pro enhancements with their own prerequisites.
 See `conformance/example-tiers.json` for the full tier map.
 
 ## Project Structure
@@ -188,41 +190,6 @@ examples/
 └── shared/         Shared libraries and helpers (Rust, Go, Python, CLI/Bash)
 conformance/        Example manifest and tier definitions
 scripts/            Build and test helpers
-```
-
-## Building
-
-All examples require the nxusKit SDK. Run these once after cloning:
-
-```bash
-# Set up Go workspace, env vars, and native library paths
-source ~/.nxuskit/sdk/current/scripts/setup-sdk.sh
-
-# Set up Rust Cargo paths override (generates .cargo/config.toml)
-./scripts/setup-sdk-symlink.sh
-```
-
-The first script creates Go workspace files and exports environment variables. The second generates a `.cargo/config.toml` that tells Cargo where to find the installed Rust SDK (the generated file is `.gitignore`d — each developer runs this once).
-
-### Rust
-```bash
-cargo run --manifest-path examples/<category>/<name>/rust/Cargo.toml
-```
-
-### Go
-```bash
-go run -tags nxuskit ./examples/<category>/<name>/go/cmd
-```
-
-### Python
-```bash
-python examples/<category>/<name>/python/main.py
-```
-
-### CLI/Bash
-```bash
-cd examples/<category>/<name>/bash
-make run
 ```
 
 ---

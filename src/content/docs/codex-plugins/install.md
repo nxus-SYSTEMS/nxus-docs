@@ -5,7 +5,11 @@ description: "Install the nxusKit Celerat Codex Plugin from the public nxus.SYST
 
 This repository publishes Codex Plugin packages from nxus.SYSTEMS. The current public plugin is **nxusKit Celerat** `v0.9.4-20260522`.
 
-nxusKit SDK docs and packages are now `v1.0.1` GA/latest. The currently published Celerat plugin remains `v0.9.4`-based until the refreshed plugin package has a verified install path.
+This tag pins the Codex plugin package. SDK v2.0.0 is distributed separately.
+For a v2.0.0 project, use the [SDK installation guide](/nxuskit/getting-started/installation/)
+and check any recipe against the matching SDK reference before running it.
+The pinned Celerat release predates SDK v2.0.0 and its recipes are unverified
+with that SDK release.
 
 ## Requirements
 
