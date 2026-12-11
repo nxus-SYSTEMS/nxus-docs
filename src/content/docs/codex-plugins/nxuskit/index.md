@@ -7,7 +7,7 @@ nxusKit Celerat is a Codex Plugin for accelerating nxusKit SDK integrations acro
 
 ## v0.9.4 — current release
 
-nxusKit SDK docs and packages are now `v1.0.1` GA/latest. This currently published Celerat plugin remains `v0.9.4`-based until the refreshed plugin package has a verified install path.
+This plugin release predates SDK v2.0.0. See the [Celerat installation guide](/codex-plugins/install/) for the pinned release and its SDK compatibility status.
 
 v0.9.4 includes:
 

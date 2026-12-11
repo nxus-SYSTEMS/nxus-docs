@@ -13,6 +13,7 @@
 
 import { readdir, readFile, writeFile } from 'fs/promises';
 import { join, relative } from 'path';
+import { currentDocsVersion } from './docs-version.mjs';
 
 const CONTENT_DIR = new URL('../src/content/docs', import.meta.url).pathname;
 const DIST_DIR = new URL('../dist', import.meta.url).pathname;
@@ -67,6 +68,18 @@ function isArchivedPage(page) {
   return /^\/v\d+\.\d+\.\d+(?:\/|$)/.test(pathname);
 }
 
+function fullPage(page, status) {
+  return [
+    `---`,
+    ``,
+    `# ${page.title}`,
+    `URL: ${page.url}`,
+    `Status: ${status}`,
+    ``,
+    page.body,
+  ].join('\n');
+}
+
 async function main() {
   const pages = [];
 
@@ -92,6 +105,7 @@ async function main() {
 
   const currentPages = pages.filter(p => !isArchivedPage(p));
   const archivedPages = pages.filter(isArchivedPage);
+  const sdkVersion = currentDocsVersion();
 
   // llms.txt — lightweight index
   const llmsTxt = [
@@ -102,7 +116,7 @@ async function main() {
     ``,
     ...PRODUCT_SUMMARY.map(line => `- ${line}`),
     ``,
-    `## Current Pages`,
+    `## Current Pages (nxusKit SDK ${sdkVersion})`,
     ``,
     ...currentPages.map(p => {
       const desc = p.description ? `: ${p.description}` : '';
@@ -111,6 +125,7 @@ async function main() {
     ...(archivedPages.length > 0 ? [
       ``,
       `## Archived Pages`,
+      `These pages cover older SDK releases. Use Current Pages for current installation, pricing, and compatibility.`,
       ``,
       ...archivedPages.map(p => {
         const desc = p.description ? `: ${p.description}` : '';
@@ -127,14 +142,13 @@ async function main() {
     ``,
     ...PRODUCT_SUMMARY.map(line => `- ${line}`),
     ``,
-    ...pages.map(p => [
-      `---`,
-      ``,
-      `# ${p.title}`,
-      `URL: ${p.url}`,
-      ``,
-      p.body,
-    ].join('\n')),
+    `## Current Pages (nxusKit SDK ${sdkVersion})`,
+    ...currentPages.map(page => fullPage(page, 'Current')),
+    ...(archivedPages.length > 0 ? [
+      `## Archived Pages`,
+      `These pages cover older SDK releases. Use Current Pages for current installation, pricing, and compatibility.`,
+      ...archivedPages.map(page => fullPage(page, `Archived (${new URL(page.url).pathname.split('/')[1]})`)),
+    ] : []),
   ].join('\n\n');
 
   await writeFile(join(DIST_DIR, 'llms.txt'), llmsTxt, 'utf-8');
