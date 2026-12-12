@@ -21,18 +21,20 @@ the lead developers; and Frank Lopez, who developed the first version. Since
 leaving NASA in 1996, Gary Riley has maintained CLIPS as public domain
 software.
 
-## First Run with SDK v2.0.0
+## Quick Start
 
-1. Follow [Installation](/nxuskit/getting-started/installation/) to download and
-   verify the v2.0.0 SDK bundle for your platform. Extract it to a directory you
-   own and set `NXUSKIT_SDK_DIR` to that directory's absolute path.
-2. Follow [First Call](/nxuskit/getting-started/first-call/) to run the local
-   `loopback` example with the CLI from that bundle. It requires no provider
-   credentials or license activation.
+Download the [nxusKit SDK v2.0.0 bundle](https://github.com/nxus-SYSTEMS/nxusKit/releases/tag/sdk-v2.0.0)
+for your platform and extract it anywhere. On macOS or Linux, run this example
+from the Examples repository root with Bash 4 or later and `jq` installed:
 
-The installation guide also shows how to use the matching Rust, Go and Python
-bindings from your selected bundle. For a showcase example below, check its
-documented SDK version, edition and provider requirements before running it.
+```bash
+export NXUSKIT_SDK_DIR="/absolute/path/to/the/extracted/sdk"
+bash examples/integrations/clips-basics/bash/main.sh
+```
+
+The bundled CLI classifies animals with local CLIPS rules. This example runs
+without a license, API key, or network connection. See [Building](#building)
+for the language-specific setup.
 
 ## Examples
 
@@ -172,12 +174,11 @@ documented SDK version, edition and provider requirements before running it.
 | Badge | Meaning |
 |-------|---------|
 | **Community** | Runs with the free OSS SDK |
-| **Pro** | Requires a compatible Pro SDK and entitlement for the feature used ([activation guide](/nxuskit/concepts/licensing/)) |
+| **Pro** | Requires a compatible Pro SDK and entitlement for the feature used ([activation guide](https://docs.nxus.systems/nxuskit/concepts/licensing/)) |
 
-Edition labels describe what each example needs for its default path. They
-do not indicate current commercial availability of individual features. The
-supported v2.0.0 Pro capability is Solver. A Community example can list
-optional Pro enhancements with their own prerequisites.
+Edition labels describe the requirements for each example's default path.
+Solver (Z3) is the supported Pro capability in the published v2.0.0 SDK.
+Edition labels describe the minimum runnable edition for the default path. A Community example can still list optional Pro enhancements; those stages are disabled by default and require a Pro entitlement only when you run them.
 See `conformance/example-tiers.json` for the full tier map.
 
 ## Project Structure
@@ -190,6 +191,46 @@ examples/
 └── shared/         Shared libraries and helpers (Rust, Go, Python, CLI/Bash)
 conformance/        Example manifest and tier definitions
 scripts/            Build and test helpers
+```
+
+## Building
+
+Run the Examples setup from the repository root after setting
+`NXUSKIT_SDK_DIR` as shown in [Quick Start](#quick-start):
+
+```bash
+# Export native library and language paths for this shell
+source scripts/setup-sdk.sh "$NXUSKIT_SDK_DIR"
+
+# Attach the SDK crate at the path used by the Rust examples
+./scripts/setup-sdk-symlink.sh
+```
+
+The Rust helper also supports the conventional `~/.nxuskit/sdk/current`
+installation if `NXUSKIT_SDK_DIR` is unset. If a previous setup generated a
+`.cargo/config.toml` paths override, remove the old `paths` entry before switching SDKs.
+
+### Rust
+```bash
+cargo run --manifest-path examples/<category>/<name>/rust/Cargo.toml
+```
+
+### Go
+```bash
+# Create the repository-local Go workspace from the bundled SDK
+source "$NXUSKIT_SDK_DIR/scripts/setup-sdk.sh" "$NXUSKIT_SDK_DIR"
+go run -tags nxuskit ./examples/<category>/<name>/go/cmd
+```
+
+### Python
+```bash
+python examples/<category>/<name>/python/main.py
+```
+
+### CLI/Bash
+```bash
+cd examples/<category>/<name>/bash
+make run
 ```
 
 ---
