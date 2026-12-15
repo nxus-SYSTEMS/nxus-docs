@@ -27,6 +27,12 @@ application.
 ## Download and verify
 
 Use the [nxusKit `sdk-v2.0.0` GitHub release](https://github.com/nxus-SYSTEMS/nxusKit/releases/tag/sdk-v2.0.0).
+Use that release for downloads and checksums. The tagged README and docs
+inside the archives were frozen for that release and may describe earlier
+purchase availability. For current availability, see
+[Pricing](https://nxus.systems/pricing); for activation, see the
+[licensing guide](/nxuskit/concepts/licensing/).
+
 Select the archive for your platform:
 
 | Platform | Archive | SHA-256 |
@@ -44,7 +50,8 @@ These checksums identify the selected binary bundles, not GitHub's generated
 source archives. The public source release and the binary producer have
 separate lineage; a source update does not change these archive bytes.
 
-[Buy nxusKit Pro Developer v2](https://nxus.systems/pricing) for **$29 once**.
+[Buy nxusKit Pro Developer v2](https://nxus.systems/pricing) for **$29 USD once**
+in supported markets.
 Checkout shows applicable tax. One named developer can activate generally released
 Pro v2.x builds on up to three machines. Request a full refund from
 [My Products](https://nxus.systems/my/products) within 14 days of payment.
@@ -52,8 +59,6 @@ No reason is required. If you keep the license, run `nxuskit-cli license sync`
 after the refund window ends to continue on the same purchase. For help,
 email [contact@nxus.systems](mailto:contact@nxus.systems).
 
-Follow this online guide for current license setup. Some bundled guides
-describe older offers and issuance steps.
 New assisted deployment-token issuance and replacement remain deferred,
 with no announced date. Already-issued compatible tokens can still be
 validated offline.

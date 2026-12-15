@@ -13,11 +13,16 @@ Each recipe includes:
 
 The recipes are written for users who want to see what high-quality Codex behavior looks like when the nxusKit Celerat plugin is installed.
 
+These recipes are starting points from the Celerat release
+`v0.9.4-20260522`, not qualification evidence for SDK v2.0.0. For a v2.0.0
+project, use the [versioned SDK install guide](/sdk/v2-0-0/) and verify the
+exact SDK, provider, and feature before using a recipe.
+
 ## High-Value Paths
 
 - **Start with SDK basics:** [Streaming Rust](/codex-plugins/nxuskit/task-recipes/01-streaming-rust/), [Structured JSON Python](/codex-plugins/nxuskit/task-recipes/02-structured-json-python/), and [Multi-provider Go](/codex-plugins/nxuskit/task-recipes/03-multi-provider-go/).
 - **Keep Community Edition paths clear:** [Community Edition rule validation](/codex-plugins/nxuskit/task-recipes/05-ce-rule-validation/) and [Community Edition options](/codex-plugins/nxuskit/task-recipes/10-community-edition-options/).
-- **Use Pro-gated capabilities deliberately:** [Pro solver what-if](/codex-plugins/nxuskit/task-recipes/06-pro-solver-what-if/), [ZEN decision table](/codex-plugins/nxuskit/task-recipes/09-zen-decision-table/), and [Post-activation Pro](/codex-plugins/nxuskit/task-recipes/12-post-activation-pro/).
+- **Check version and entitlement first:** [Pro solver what-if](/codex-plugins/nxuskit/task-recipes/06-pro-solver-what-if/), [ZEN decision table (version-dependent)](/codex-plugins/nxuskit/task-recipes/09-zen-decision-table/), and [Post-activation Pro](/codex-plugins/nxuskit/task-recipes/12-post-activation-pro/).
 - **Work locally first:** [Local Ollama](/codex-plugins/nxuskit/task-recipes/13-local-ollama/) and [CLI/Bash setup](/codex-plugins/nxuskit/task-recipes/14-cli-bash-setup/).
 
 ## Recipe Directory
